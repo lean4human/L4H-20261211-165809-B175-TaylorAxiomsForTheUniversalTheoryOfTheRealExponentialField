@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field axioms ensure distinct zero and one and characteristic zero, so the underlying structure is nonempty and the rational Taylor coefficients have their usual interpretation.",
+      "clause": "ordered-exponential-signature",
+      "conclusion": "The finite real witnesses compare the flat atomic facts for these same operations and relations, with the real exponential as the unary interpretation on the witness side.",
+      "definitions": "The source has binary addition and multiplication, unary negation and exponential, zero, one, weak order and logical equality. The field and order instances and the function supply these interpretations.",
+      "dependencies": "The correspondence uses the ordered-ring signature in the preliminaries and the ordered-field axioms. Downward Löwenheim–Skolem for this finite signature gives a countable representative of a countermodel with its designated witnesses.",
+      "hypotheses": "The ordered-ring compatibility and the field instances enforce precisely the ordered-field base of Definition Two dot Sixteen. The unary exponential interpretation satisfies the four following axioms.",
+      "nonvacuity": "The real numbers with their standard order, field operations and usual exponential furnish an instance of this signature and of the subsequent axioms.",
+      "quantifiers": "The target ranges over every carrier in its chosen universe, every ordered-field structure on that carrier and every unary function on it.",
+      "scope_and_credit": "Kovalyov fixes the signature and exponential-field definition in the first version of his preprint. The question applies to arbitrary ordered exponential fields over that signature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative arguments are included, and positivity of the value is required even at those arguments.",
+      "clause": "exponential-positivity",
+      "conclusion": "For each argument, the exponential value lies strictly above zero, giving the codomain needed for the identification with positive field elements.",
+      "definitions": "The displayed strict comparison and the Lean strict comparison derive from the weak order of the ordered field.",
+      "dependencies": "Only the ordered-field comparison and the chosen unary exponential interpretation are needed to state the axiom.",
+      "hypotheses": "This clause is the first exponential axiom in Definition Two dot Sixteen and is explicit on the Lean side.",
+      "nonvacuity": "The usual real exponential is strictly positive for every real argument.",
+      "quantifiers": "Every element of the ordered field is subject to the positivity condition on its exponential value.",
+      "scope_and_credit": "The frozen wording follows Kovalyov’s exponential-field axiom of positivity in Definition Two dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both arguments can be zero or negative. The clause gives the same equality for coinciding arguments.",
+      "clause": "exponential-addition",
+      "conclusion": "The value of the exponential at a sum equals the product of its values at the two summands.",
+      "definitions": "Addition takes place in the domain field and multiplication in the same field after exponentiation.",
+      "dependencies": "The formula uses the field operations and the interpretation of the one exponential symbol in the source signature.",
+      "hypotheses": "This exponential-field axiom is imposed on the chosen unary function alongside ordered-field structure and the other exponential axioms.",
+      "nonvacuity": "The usual real exponential satisfies the addition-to-multiplication law on all real arguments.",
+      "quantifiers": "The exponential addition law quantifies universally over both field arguments independently.",
+      "scope_and_credit": "Kovalyov’s Definition Two dot Sixteen includes this homomorphism law as its second exponential-field axiom.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs do not satisfy the premise. Negative, zero and positive inputs all belong to the quantified domain.",
+      "clause": "exponential-strict-increase",
+      "conclusion": "The exponential preserves strict order on every strictly ordered pair of arguments.",
+      "definitions": "Strict comparison uses the strict order determined by the linear weak order in the language.",
+      "dependencies": "The ordered field supplies the comparisons on the arguments and the resulting exponential values.",
+      "hypotheses": "The third exponential-field axiom is an implication from strict increase of the inputs and applies over the full field.",
+      "nonvacuity": "The standard real exponential is strictly increasing on its entire real domain.",
+      "quantifiers": "For every pair of field arguments, a strict comparison between the inputs implies the corresponding strict comparison between the values.",
+      "scope_and_credit": "The premise and orientation follow the strict-order axiom in Kovalyov’s Definition Two dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative values do not trigger the existence clause, and the separate positivity clause excludes them from the image.",
+      "clause": "exponential-surjectivity",
+      "conclusion": "Every strictly positive value has an exponential preimage in the very same field, as required by Kovalyov’s convention.",
+      "definitions": "Surjectivity here refers to the positive part of the ordered field, as identified by the strict comparison with zero.",
+      "dependencies": "The source definition explicitly includes surjectivity. Its remark discusses the earlier convention of Dahn and Wolter and the preservation of universal consequences.",
+      "hypotheses": "The existence implication has positivity of the requested value as its premise. Together with the separate positivity axiom it gives the exact image.",
+      "nonvacuity": "The natural logarithm supplies a real preimage for each strictly positive real number.",
+      "quantifiers": "For each positive element of the field there exists an input in that field with that exponential value.",
+      "scope_and_credit": "The frozen target follows Kovalyov’s inclusion of surjectivity in Definition Two dot Sixteen and its use in Definition Two dot Seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admitted index is one, the endpoints of the sum are included, and the lower bound is required at negative arguments and at zero as well as positive arguments.",
+      "clause": "full-odd-taylor-scheme",
+      "conclusion": "At each odd degree and all field arguments the finite sum is at most the exponential value, with the same inequality orientation as the source.",
+      "definitions": "The truncated exponential is the sum from degree zero through the selected odd degree, with the field power divided by the field image of the factorial.",
+      "dependencies": "The arithmetic abbreviations expand into ordered-ring formulas by clearing positive factorial denominators. The range of the Lean sum includes the selected degree.",
+      "hypotheses": "The lower bound accompanies all four exponential-field axioms. The ordered field has characteristic zero and none of the factorial images vanishes.",
+      "nonvacuity": "For the real exponential, the Taylor remainder at an odd truncation has a positive exponential factor times an even power, divided by a positive factorial. At zero it vanishes.",
+      "quantifiers": "The scheme uses every odd natural index and every field element at each such index. Each index is an external natural number specifying one universal first-order axiom.",
+      "scope_and_credit": "Definition Two dot Seventeen gives the full scheme and credits Dahn and Wolter for the earlier Taylor theory. Question Five dot Four studies finite fragments for a separate inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The description allows repeated tuple entries and preserves their equality. The empty tuple is admitted, and a closed sentence may give a tuple built from its closed subterms.",
+      "clause": "universal-consequence",
+      "conclusion": "A failed universal sentence in a model gives a finite tuple of values of its variables and all its subterms. Agreement on this tuple transfers the failure to the reals. Conversely, if a finite diagram has no real realization, the universal closure of its negation witnesses failure of the source claim.",
+      "definitions": "The real structure uses the usual real exponential. The Lean conclusion describes a real tuple agreeing with the field tuple on equality, weak order, the two constants and all the function graphs at the named entries.",
+      "dependencies": "First-order soundness and completeness identify derivability with semantic consequence. The finite diagram is the conjunction of every indicated flat atom or its negation according to the field tuple.",
+      "hypotheses": "The field tuple comes from a model satisfying all the exponential-field and odd Taylor axioms. The relevant universal sentences are assumed true in the reals.",
+      "nonvacuity": "The usual real structure models the full scheme and realizes its own tuples by themselves. For arbitrary models the existence of real realizations is the content of the question.",
+      "quantifiers": "Every model of the full scheme must satisfy every universal sentence true in the standard real exponential field, for any finite number of universally quantified variables.",
+      "scope_and_credit": "This is Kovalyov’s Question Five dot Three in the first preprint. His Theorem Three dot One gives partial progress for a restricted pattern of exponential occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the prefix is empty, the same argument uses the closed subterms of the matrix. When no entries are named, all listed flat comparison obligations are vacuous.",
+      "clause": "arbitrary-universal-syntax",
+      "conclusion": "By induction on subterms the real tuple computes each named term value from its named arguments. Atomic truth values therefore agree, and preservation and reflection of the atoms transfer every Boolean combination.",
+      "definitions": "Equality and weak order are atomic comparisons. Constant values and each application of addition, unary negation, multiplication or exponential can be named by an additional tuple entry.",
+      "dependencies": "The finite relational description of function graphs serves to record values of subterms. The relevant field comparisons come from the same real and ordered-field structures as in the source.",
+      "hypotheses": "The matrix of the source universal sentence is quantifier-free and all its free variables are bound in its universal prefix. Its terms may use every function symbol of the language at arbitrary finite depth.",
+      "nonvacuity": "Tuples can contain many arguments and can record any finite chain of exponential applications, so the correspondence includes nested and multiple exponential terms.",
+      "quantifiers": "All finite tuple lengths occur. The target supplies one matching real tuple for the entire diagram at each length and each field tuple.",
+      "scope_and_credit": "The unrestricted syntax expresses Kovalyov’s full universal question. The finite atomic diagram is the formal representation used by this Lean target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10b34eb283c67dd4fa6590a5ef59fbb42de5fae9e1dfc5fb1fad29c680934715",
+  "repository": "lean4human/L4H-20261211-165809-B175-TaylorAxiomsForTheUniversalTheoryOfTheRealExponentialField",
+  "reviewer_operation": "site-review-yf_35BjNFHi8mAXZDPfYyta1R3pfUSZ9g_byXgjGmC0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target account for the ordered-field signature, all four exponential axioms and the entire odd-degree Taylor scheme defined by Kovalyov. The conclusion ranges over every universal sentence of the expanded language. If a finite diagram has no real realization, its universally closed negation is true in the reals and false in the original model. Conversely the values of every subterm of a false matrix fit in one finite diagram, whose realization in the reals reproduces the failure. First-order completeness gives the derivability direction as posed, and a countable elementary submodel suffices for a counterexample in the fixed universe. This covers the original Question Five dot Three including arbitrary exponential terms and quantifier-free closed sentences.",
+  "source_digest": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a",
+  "target_id": "proposition"
+}
