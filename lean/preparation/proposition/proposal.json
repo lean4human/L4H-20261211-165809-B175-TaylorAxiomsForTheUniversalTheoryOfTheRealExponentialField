@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the first-order language $\\mathcal{L}_{\\mathrm{OR}}(\\exp)=\\{+,-,\\cdot,0,1,\\le,\\exp\\}$, with unary negation, a unary exponential symbol, and logical equality. An exponential field is an ordered field $F$ with a function $f:F\\to F$ interpreting $\\exp$ and satisfying",
+      "id": "ordered-exponential-signature",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (e : F → F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\forall t\\in F,\\quad 0<f(t),\\\\",
+      "id": "exponential-positivity",
+      "lean_fragment": "    (∀ t : F, 0 < e t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\forall s,t\\in F,\\quad f(s+t)=f(s)f(t),\\\\",
+      "id": "exponential-addition",
+      "lean_fragment": "    (∀ s t : F, e (s + t) = e s * e t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\forall s,t\\in F,\\quad s<t\\Longrightarrow f(s)<f(t),\\\\",
+      "id": "exponential-strict-increase",
+      "lean_fragment": "    (∀ s t : F, s < t → e s < e t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\forall t\\in F,\\quad 0<t\\Longrightarrow\\exists s\\in F,\\ t=f(s).",
+      "id": "exponential-surjectivity",
+      "lean_fragment": "    (∀ t : F, 0 < t → ∃ s : F, t = e s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The theory $\\mathsf{T}_2$ consists of these exponential-field axioms together with the following scheme. For every odd positive integer $n$ and every $t\\in F$,\n$$\nf(t)\\ge E_n(t),\\qquad E_n(t)=\\sum_{k=0}^{n}\\frac{t^k}{k!}.\n$$",
+      "id": "full-odd-taylor-scheme",
+      "lean_fragment": "    (∀ n : ℕ, Odd n → ∀ t : F,\n      Finset.sum (Finset.range (n + 1)) (fun k => t ^ k / (Nat.factorial k : F)) ≤ e t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every model of $\\mathsf{T}_2$ satisfy every universal sentence true in the real exponential field $\\mathbb{R}_{\\exp}=(\\mathbb{R},+,-,\\cdot,0,1,\\le,\\exp_{\\mathbb{R}})$, where $\\exp_{\\mathbb{R}}(x)=e^x$? Equivalently, does\n$$\n\\mathsf{T}_2\\vdash\\mathrm{Th}_{\\forall}(\\mathbb{R}_{\\exp})\n$$\nhold?",
+      "id": "universal-consequence",
+      "lean_fragment": "    ∀ (m : ℕ) (a : Fin m → F), ∃ b : Fin m → ℝ,\n      (∀ i j : Fin m, a i = a j ↔ b i = b j) ∧\n      (∀ i j : Fin m, a i ≤ a j ↔ b i ≤ b j) ∧\n      (∀ i : Fin m, a i = 0 ↔ b i = 0) ∧\n      (∀ i : Fin m, a i = 1 ↔ b i = 1) ∧\n      (∀ i j k : Fin m, a i + a j = a k ↔ b i + b j = b k) ∧\n      (∀ i j : Fin m, -a i = a j ↔ -b i = b j) ∧\n      (∀ i j k : Fin m, a i * a j = a k ↔ b i * b j = b k) ∧\n      (∀ i j : Fin m, e (a i) = a j ↔ Real.exp (b i) = b j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A universal sentence has the form $\\forall x_1\\cdots\\forall x_m\\,\\varphi$ for any finite $m\\ge 0$, with $\\varphi$ quantifier-free and all its free variables among $x_1,\\ldots,x_m$. Its terms allow arbitrary arguments and nesting of the exponential symbol.",
+      "id": "arbitrary-universal-syntax",
+      "lean_fragment": "    ∀ (m : ℕ) (a : Fin m → F), ∃ b : Fin m → ℝ,\n      (∀ i j : Fin m, a i = a j ↔ b i = b j) ∧\n      (∀ i j : Fin m, a i ≤ a j ↔ b i ≤ b j) ∧\n      (∀ i : Fin m, a i = 0 ↔ b i = 0) ∧\n      (∀ i : Fin m, a i = 1 ↔ b i = 1) ∧\n      (∀ i j k : Fin m, a i + a j = a k ↔ b i + b j = b k) ∧\n      (∀ i j : Fin m, -a i = a j ↔ -b i = b j) ∧\n      (∀ i j k : Fin m, a i * a j = a k ↔ b i * b j = b k) ∧\n      (∀ i j : Fin m, e (a i) = a j ↔ Real.exp (b i) = b j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states that every finite tuple in a model of the Taylor axioms has a real tuple with the same atomic facts. Naming the values of subterms covers arbitrary exponential arguments and finite nesting.",
+      "credit": "Konstantin Kovalyov posed Question Five dot Three in the first version of his preprint and proved the restricted transfer result in Theorem Three dot One. His definition of the Taylor theory credits earlier work of B. I. Dahn and H. Wolter.",
+      "motivation": "The paper establishes transfer for universal truths with exponential occurrences confined to the exponential of a single fixed variable. An affirmative answer would show that the exponential-field axioms and all odd-degree Taylor lower bounds suffice for every universal truth of the real exponential field.",
+      "statement": "Does every model of $\\mathsf{T}_2$ satisfy every universal sentence true in the real exponential field $\\mathbb{R}_{\\exp}=(\\mathbb{R},+,-,\\cdot,0,1,\\le,\\exp_{\\mathbb{R}})$, where $\\exp_{\\mathbb{R}}(x)=e^x$? Equivalently, does\n$$\n\\mathsf{T}_2\\vdash\\mathrm{Th}_{\\forall}(\\mathbb{R}_{\\exp})\n$$\nhold? A universal sentence has the form $\\forall x_1\\cdots\\forall x_m\\,\\varphi$ for any finite $m\\ge 0$, with $\\varphi$ quantifier-free and all its free variables among $x_1,\\ldots,x_m$. Its terms allow arbitrary arguments and nesting of the exponential symbol.",
+      "title": "Do the Taylor axioms imply the universal theory of the real exponential field?"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求泰勒公理模型中的每个有限元组在实数中有一个原子事实相同的对应元组。把公式各子项的值纳入元组，就能涵盖指数函数的任意输入项以及有限层嵌套。",
+      "credit": "康斯坦丁·科瓦廖夫在预印本第一版提出问题五点三，并在定理三点一证明受限片段的转移。他在泰勒理论的定义处引用达恩和沃尔特的早期工作。",
+      "motivation": "论文证明了指数出现都限于同一个固定变元时的全称真理转移。若原问题有肯定答案，指数域公理与全部奇数阶泰勒下界便足以推出实指数域的每个全称真句。",
+      "statement": "$\\mathsf{T}_2$ 的每个模型是否都满足实指数域 $\\mathbb{R}_{\\exp}=(\\mathbb{R},+,-,\\cdot,0,1,\\le,\\exp_{\\mathbb{R}})$ 中为真的每个全称句？这里 $\\exp_{\\mathbb{R}}(x)=e^x$。等价地，是否有\n$$\n\\mathsf{T}_2\\vdash\\mathrm{Th}_{\\forall}(\\mathbb{R}_{\\exp})?\n$$\n全称句形如 $\\forall x_1\\cdots\\forall x_m\\,\\varphi$，其中 $m\\ge 0$ 可取任意有限值，$\\varphi$ 无量词，且其自由变元都在 $x_1,\\ldots,x_m$ 中。项中的指数符号可作用于任意项，也可嵌套。",
+      "title": "泰勒公理能否推出实指数域的全称理论？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-165809-B175-TaylorAxiomsForTheUniversalTheoryOfTheRealExponentialField",
+  "review_scope": {
+    "boundary_cases": "The scheme starts at degree one and is required even at zero and negative arguments. Repeated and empty tuples are allowed. A sentence with empty prefix uses the values of its closed subterms as needed.",
+    "correspondence": {
+      "conclusion": "Every universal truth of the real exponential field transfers to each model of the axioms, expressed by a matching real realization of the atomic diagram of every finite tuple.",
+      "correspondence": "Universal transfer forces real realizations because the universal negation of any omitted finite diagram would otherwise be a counterexample. Real realizations in turn transfer any failed universal sentence by matching the values of its variables and all its subterms.",
+      "definitions": "The ordered-ring language is expanded by a unary exponential. Definitions Two dot Sixteen and Two dot Seventeen specify an ordered exponential field and all odd-degree Taylor lower bounds.",
+      "hypotheses": "The field is ordered, the exponential is positive, turns addition into multiplication, strictly increases and is onto the positives. The lower bound at every odd degree holds at every field element.",
+      "reviewer": "site-review-yf_35BjNFHi8mAXZDPfYyta1R3pfUSZ9g_byXgjGmC0",
+      "scope": "The question permits arbitrary finite tuples and arbitrary finite nesting of exponential terms. It extends the fragment from Theorem Three dot One and has its own original question number.",
+      "source_statement": "Kovalyov’s Question Five dot Three asks whether the full Taylor theory proves the entire universal theory of the standard real exponential field."
+    },
+    "dependencies": "The equivalence uses first-order soundness and completeness, finite diagrams, induction on terms and formulas, and downward Löwenheim–Skolem. The Taylor coefficients use characteristic zero and positive factorial denominators.",
+    "domains": "Quantification covers models on ordered fields, all field elements, all odd natural indices, and finite tuples of any natural length. Downward Löwenheim–Skolem allows a countable countermodel in the chosen Lean universe.",
+    "nonvacuity": "The standard real exponential field satisfies the exponential-field axioms. The real Taylor remainder at an odd truncation has a nonnegative even-power factor and a positive exponential factor.",
+    "preparer": "site-publication-4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
+    "reviewer": "site-review-yf_35BjNFHi8mAXZDPfYyta1R3pfUSZ9g_byXgjGmC0",
+    "source_sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a",
+    "target_digest": "e6803b2b2cf222f1a333b4fdde90b15e515c30a0110217aca494bd91d0886f22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Konstantin Kovalyov"
+    ],
+    "locator": "Section Five, Question Five dot Three. The signature is in Section Two, subsection One. The axioms are in Definitions Two dot Sixteen and Two dot Seventeen.",
+    "path": "README.md",
+    "prior_credit": "Konstantin Kovalyov posed the question in the first version of his preprint. Definition Two dot Seventeen credits B. I. Dahn and H. Wolter for the Taylor scheme. Theorem Three dot One establishes universal transfer for the fragment with exponential terms confined to a single fixed variable.",
+    "revision": "4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
+    "sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a"
+  },
+  "source_digest": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a",
+  "sources": {
+    "README.md": {
+      "sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (e : F → F),\n    (∀ t : F, 0 < e t) →\n    (∀ s t : F, e (s + t) = e s * e t) →\n    (∀ s t : F, s < t → e s < e t) →\n    (∀ t : F, 0 < t → ∃ s : F, t = e s) →\n    (∀ n : ℕ, Odd n → ∀ t : F,\n      Finset.sum (Finset.range (n + 1)) (fun k => t ^ k / (Nat.factorial k : F)) ≤ e t) →\n    ∀ (m : ℕ) (a : Fin m → F), ∃ b : Fin m → ℝ,\n      (∀ i j : Fin m, a i = a j ↔ b i = b j) ∧\n      (∀ i j : Fin m, a i ≤ a j ↔ b i ≤ b j) ∧\n      (∀ i : Fin m, a i = 0 ↔ b i = 0) ∧\n      (∀ i : Fin m, a i = 1 ↔ b i = 1) ∧\n      (∀ i j k : Fin m, a i + a j = a k ↔ b i + b j = b k) ∧\n      (∀ i j : Fin m, -a i = a j ↔ -b i = b j) ∧\n      (∀ i j k : Fin m, a i * a j = a k ↔ b i * b j = b k) ∧\n      (∀ i j : Fin m, e (a i) = a j ↔ Real.exp (b i) = b j)\n",
+    "state": "preparing",
+    "target_digest": "e6803b2b2cf222f1a333b4fdde90b15e515c30a0110217aca494bd91d0886f22"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "肯定答案将以指数域公理和完整的奇数阶泰勒下界公理模式刻画实指数域的全称真理。"
         }
       },
+      "review": {
+        "boundary_cases": "The scheme starts at degree one and is required even at zero and negative arguments. Repeated and empty tuples are allowed. A sentence with empty prefix uses the values of its closed subterms as needed.",
+        "correspondence": {
+          "conclusion": "Every universal truth of the real exponential field transfers to each model of the axioms, expressed by a matching real realization of the atomic diagram of every finite tuple.",
+          "correspondence": "Universal transfer forces real realizations because the universal negation of any omitted finite diagram would otherwise be a counterexample. Real realizations in turn transfer any failed universal sentence by matching the values of its variables and all its subterms.",
+          "definitions": "The ordered-ring language is expanded by a unary exponential. Definitions Two dot Sixteen and Two dot Seventeen specify an ordered exponential field and all odd-degree Taylor lower bounds.",
+          "hypotheses": "The field is ordered, the exponential is positive, turns addition into multiplication, strictly increases and is onto the positives. The lower bound at every odd degree holds at every field element.",
+          "reviewer": "site-review-yf_35BjNFHi8mAXZDPfYyta1R3pfUSZ9g_byXgjGmC0",
+          "scope": "The question permits arbitrary finite tuples and arbitrary finite nesting of exponential terms. It extends the fragment from Theorem Three dot One and has its own original question number.",
+          "source_statement": "Kovalyov’s Question Five dot Three asks whether the full Taylor theory proves the entire universal theory of the standard real exponential field."
+        },
+        "dependencies": "The equivalence uses first-order soundness and completeness, finite diagrams, induction on terms and formulas, and downward Löwenheim–Skolem. The Taylor coefficients use characteristic zero and positive factorial denominators.",
+        "domains": "Quantification covers models on ordered fields, all field elements, all odd natural indices, and finite tuples of any natural length. Downward Löwenheim–Skolem allows a countable countermodel in the chosen Lean universe.",
+        "evidence": {
+          "audit_sha256": "35d7936dc04d4201d42879e7ad711d170cb281de42b2007c1a91425f792a1bd4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10b34eb283c67dd4fa6590a5ef59fbb42de5fae9e1dfc5fb1fad29c680934715"
+        },
+        "nonvacuity": "The standard real exponential field satisfies the exponential-field axioms. The real Taylor remainder at an odd truncation has a nonnegative even-power factor and a positive exponential factor.",
+        "preparer": "site-publication-4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
+        "reviewer": "site-review-yf_35BjNFHi8mAXZDPfYyta1R3pfUSZ9g_byXgjGmC0",
+        "source_sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a",
+        "target_digest": "e6803b2b2cf222f1a333b4fdde90b15e515c30a0110217aca494bd91d0886f22"
+      },
       "source": {
         "authors": [
           "Konstantin Kovalyov"
@@ -34,7 +58,7 @@
         "revision": "4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
         "sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6803b2b2cf222f1a333b4fdde90b15e515c30a0110217aca494bd91d0886f22"
     }
   }
