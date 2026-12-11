@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-165809-B175-TaylorAxiomsForTheUniversalTheoryOfTheRealExponentialField",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every model of $\\mathsf{T}_2$ satisfy every universal sentence true in the real exponential field $\\mathbb{R}_{\\exp}=(\\mathbb{R},+,-,\\cdot,0,1,\\le,\\exp_{\\mathbb{R}})$, where $\\exp_{\\mathbb{R}}(x)=e^x$? Equivalently, does\n$$\n\\mathsf{T}_2\\vdash\\mathrm{Th}_{\\forall}(\\mathbb{R}_{\\exp})\n$$\nhold? A universal sentence has the form $\\forall x_1\\cdots\\forall x_m\\,\\varphi$ for any finite $m\\ge 0$, with $\\varphi$ quantifier-free and all its free variables among $x_1,\\ldots,x_m$. Its terms allow arbitrary arguments and nesting of the exponential symbol.",
+          "title": "Do the Taylor axioms imply the universal theory of the real exponential field?",
+          "value": "A positive answer would characterize the universal truths of the real exponential field by the exponential-field axioms and the full scheme of odd Taylor lower bounds."
+        },
+        "zh": {
+          "statement": "$\\mathsf{T}_2$ 的每个模型是否都满足实指数域 $\\mathbb{R}_{\\exp}=(\\mathbb{R},+,-,\\cdot,0,1,\\le,\\exp_{\\mathbb{R}})$ 中为真的每个全称句？这里 $\\exp_{\\mathbb{R}}(x)=e^x$。等价地，是否有\n$$\n\\mathsf{T}_2\\vdash\\mathrm{Th}_{\\forall}(\\mathbb{R}_{\\exp})?\n$$\n全称句形如 $\\forall x_1\\cdots\\forall x_m\\,\\varphi$，其中 $m\\ge 0$ 可取任意有限值，$\\varphi$ 无量词，且其自由变元都在 $x_1,\\ldots,x_m$ 中。项中的指数符号可作用于任意项，也可嵌套。",
+          "title": "泰勒公理能否推出实指数域的全称理论？",
+          "value": "肯定答案将以指数域公理和完整的奇数阶泰勒下界公理模式刻画实指数域的全称真理。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Konstantin Kovalyov"
+        ],
+        "locator": "Section Five, Question Five dot Three. The signature is in Section Two, subsection One. The axioms are in Definitions Two dot Sixteen and Two dot Seventeen.",
+        "path": "README.md",
+        "prior_credit": "Konstantin Kovalyov posed the question in the first version of his preprint. Definition Two dot Seventeen credits B. I. Dahn and H. Wolter for the Taylor scheme. Theorem Three dot One establishes universal transfer for the fragment with exponential terms confined to a single fixed variable.",
+        "revision": "4c5aabc98e192cacc9b41d55ef9ec6bbe0a67eb1",
+        "sha256": "b3f5e49f46c9e41b91cf711692bdb97c36575d8e36db1051f2247ac3b5f11a5a"
+      },
+      "state": "preparing",
+      "target_digest": "e6803b2b2cf222f1a333b4fdde90b15e515c30a0110217aca494bd91d0886f22"
+    }
+  }
 }
